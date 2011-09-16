@@ -51,3 +51,5 @@ if (is_object($resp) && $resp->errno)
 	die('Error setting cb: '.$resp->errstr);
 
 ```
+
+[назад](Городской портал. Руководство пользователя)
