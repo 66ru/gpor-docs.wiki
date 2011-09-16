@@ -9,48 +9,44 @@
 ```php
 
 array(
-$testObject = new stdClass();
-$testObject->name = 'XML компания';
-$testObject->address = 'г.Екатеринбург, ул. Победы, д.10';
-$testObject->type = 1;
-$testObject->branch = 6;
-$testObject->description = 'Описание компании';
-$testObject->url = 'http://ya.ru';
-$testObject->registered = date('Y-m-d H:i:s');
-$testObject->checked = 0;
-$testObject->logoURL = 'https://a248.e.akamai.net/assets.github.com/images/modules/header/logov6-hover.png';
+'name' => 'Компания', // название компании, обязательное
+'address' => 'ул. Ленина, 1', // адрес компании
+'branch' => 1, // id сферы деятельности компании (список смотреть на сайте на странице регистрации), обязательное
+'description' => 'Один из лидеров в Уральском регионе по оптовым пос...', // описание компании
+'url' => 'http://site.com', // сайт компании
+'logoURL' => 'http://site.com/files/logo_1.jpg', // ссылка на файл с логотипом
+'registred' => date('Y-m-d G:i:s'), // дата регистрации компании
+'checked' => 10', // статус компании (-10 - не допущена, 0 - новая, 10 - допущена)
+'moderated' => date('Y-m-d G:i:s'), // дата модерации компании
+'__region' => 2, // регион компании, всегда 2
+'type' => 10, // тип компании 10 - работодатель, 20 - кадровое агентство
 
-$employee1 = new stdClass();
-$employee1->name = 'Вася Пупкин';
-$employee1->email = 'nospam@gmail.com';
-$employee1->phone = '12345678910';
+// в новой компании должен быть хотя бы один сотрудник
+'employees' => array(
+    array (
+        'name' => 'Иванов Иван', // имя сотрудника, обязательное
+        'email' => 'mail@site.com', // email сотрудника, обязательное
+        'post' => 'директор по персоналу', // должность сотрудника
+        'phone' => 'раб. 800-555-55-55', // телефон сотрудника
+        ),
+    ),
 
-$employee2 = new stdClass();
-$employee2->name = 'Иван Иванов';
-$employee2->email = 'nospam@gmail.com';
-$employee2->phone = '22345678910';
-
-$testObject->employees = array($employee1, $employee2);
-
-$client = new stdClass();
-$client->email = 'client@gmail.com';
-$client->username = 'r10';
-$client->login = 'r10';
-$client->password = 'pass';
-$client->status = 10;
-
+// доступ в панель управления, у новой компании обязательно должен быть прописан
+'client' => array(
+        'username' => 'company1', // имя пользователя
+        'login' => 'company1', // логин пользователя
+        'password' => 'qwerty', // пароль пользователя
+        'status' => 10, // статус пользователя (10 - нормальный)
+    ),
 )
+
 ```
-Все поля согласно модели RabotaCompany   
-logoURL - ссылка на логотип   
-employees - массив объектов RabotaEmployee   
-client - данные о клиенте Client
 
 **Возвращает:**  
 
 ```
 array(
-'errcode' => 0,
+'errcode' => 0, // код ошибки 0 - нет ошибки
 'companyid' => Идентификатор компании,
 )
 ```
