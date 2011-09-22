@@ -186,8 +186,8 @@ array(
 require ('../lib/xmlrpc-3.0.0.beta/xmlrpc.inc'); // стандартная php-библиотека xml-rpc
 $GLOBALS['xmlrpc_internalencoding']='UTF-8'; // используем кодировку UTF-8
 
-$apiKey = 'http://api.dev.gpor.ru';
-$apiUrl = 'c33eefbeb79bac18e79a07ca3322b9c6', // сгенерировать в админке "Роли для XML-RPC сервисов"
+$apiUrl = 'http://api.dev.gpor.ru';
+$apiKey = 'c33eefbeb79bac18e79a07ca3322b9c6', // сгенерировать в админке "Роли для XML-RPC сервисов"
 
 $client = new xmlrpc_client($apiUrl);
 $client->return_type = 'phpvals';
