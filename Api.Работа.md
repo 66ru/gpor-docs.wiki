@@ -178,4 +178,67 @@ array(
 ```
 
 
+### Пример использования API для добавления новой компании
+
+```php
+
+require ('../lib/xmlrpc-3.0.0.beta/xmlrpc.inc'); // стандартная php-библиотека xml-rpc
+$GLOBALS['xmlrpc_internalencoding']='UTF-8'; // используем кодировку UTF-8
+
+$apiKey = 'http://api.dev.gpor.ru';
+$apiUrl = 'c33eefbeb79bac18e79a07ca3322b9c6', // сгенерировать в админке "Роли для XML-RPC сервисов"
+
+$client = new xmlrpc_client($apiUrl);
+$client->return_type = 'phpvals';
+
+$companyData = array(
+'name' => 'Портал 66.ru', // название компании, обязательное
+'address' => 'Крестинского, 44', // адрес компании
+'branch' => 11, // id сферы деятельности компании "СМИ, издательство"
+'description' => 'Современный, влиятельный, городской портал. Независимая редакционная политика. Ежемесячная посещаемость информационного блока 167 тыс. чел. (подробнее http://www.66.ru/news/society/97376/). Общее число посетителей 1 млн. чел в месяц. 66.ru входит в тройку самых посещаемых сайтов Уральского региона.', // описание компании
+'url' => 'http://www.66.ru', // сайт компании
+'logoURL' => 'http://dev.gpor.ru/static/common/misc/logo.png', // ссылка на файл с логотипом
+'registred' => date('Y-m-d G:i:s'), // дата регистрации компании
+'checked' => 10', // статус компании (-10 - не допущена, 0 - новая, 10 - допущена)
+'moderated' => date('Y-m-d G:i:s'), // дата модерации компании
+'__region' => 2, // регион компании, всегда 2
+'type' => 10, // тип компании 10 - работодатель, 20 - кадровое агентство
+
+// в новой компании должен быть хотя бы один сотрудник
+'employees' => array(
+    array (
+        'name' => 'Островский Евгений', // имя сотрудника, обязательное
+        'email' => 'jostr@mediasite.com', // email сотрудника, обязательное
+        'post' => 'директор', // должность сотрудника
+        'phone' => '(343) 345-28-49', // телефон сотрудника
+        ),
+    ),
+
+// доступ в панель управления, у новой компании обязательно должен быть прописан
+'client' => array(
+        'username' => 'company1', // имя пользователя
+        'login' => 'company1', // логин пользователя
+        'password' => 'qwerty', // пароль пользователя
+        'status' => 10, // статус пользователя (10 - нормальный)
+    ),
+);
+
+// формируем запрос
+$message = new xmlrpcmsg("job.postCompany");
+$p0 = new xmlrpcval($apiKey, 'string');
+$message->addparam($p0);
+
+$p1 = php_xmlrpc_encode($companyData);
+$message->addparam($p1);
+
+// отправляем запрос
+$resp = $client->send($message, 0, 'http11');
+if (!is_object($resp))
+	die('fatal error. returned raw data:'.$resp->raw_data);
+if (is_object($resp) && $resp->errno)
+	die('Error: '.$resp->errstr);
+
+```
+
+
 [назад](home)
