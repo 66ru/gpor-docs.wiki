@@ -1,9 +1,9 @@
- realty - realty.upload 
- realty - realty.doska 
- realty - realty.objectList 
- realty - realty.flatListOfObject 
- realty - realty.stageListOfObject 
- realty - realty.announceListOfObject 
- realty - realty.deleteAnnounce 
- realty - realty.addAnnounce 
- realty - realty.editAnnounce
+* realty.upload 
+* realty.doska 
+* realty.objectList 
+* realty.flatListOfObject 
+* realty.stageListOfObject 
+* realty.announceListOfObject 
+* realty.deleteAnnounce 
+* realty.addAnnounce 
+* realty.editAnnounce
