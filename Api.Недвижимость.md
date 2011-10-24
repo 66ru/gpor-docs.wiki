@@ -15,6 +15,7 @@
 ```php utf-8
 
   array(
+        'id' => 'Id объекта',
 	'name' => 'Название',
 	'completed' => 'Дом сдан'[true или false],
 	'site' => 'Сайт объекта',
@@ -31,11 +32,11 @@
 	'yandexmapLatitude' => 'Точка на карте',
 	'yandexmapLatitude' => 'Точка на карте',
 	'prices' => array(
-		    'price' =>  $price['price'],
-                    'priceTypeId' => $price['priceType'],
-		    'priceType' => $priceTypeNames[$price['priceType']],
-                    'roomTypeId' => $price['type'],
-		    'roomType' => $roomTypeNames[$price['type']]                       
+		    'price' =>  'Цена',
+                    'priceTypeId' => 'Id типа цены' [10, 20],
+		    'priceType' => 'Тип цены' ['за м кв.', 'за всю площадь'],
+                    'roomTypeId' => 'Id количества комнат' [1 - 6],
+		    'roomType' => 'количества комнат' ['1-комнатная','2-комнатная','3-комнатная','4-комнатная','5-комнатная','6-комнатная',]                       
                     ),
 );
 Значения которые могут прийти в массиве материалов:
