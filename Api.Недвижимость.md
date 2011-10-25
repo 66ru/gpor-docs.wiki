@@ -145,6 +145,172 @@ array(
 
 ## realty.deleteAnnounce 
 
+Удаление объявления о продаже по id
 
-* realty.addAnnounce 
-* realty.editAnnounce
+**Параметры:** objectId (int) - Id объекта новостройки
+
+**Возвращает:**
+
+Успешно:
+```php urf-8
+array(
+   'message' => 'Deleted',
+   'deletedId' => 'Id удаленного объекта',
+)
+```
+Операция удаления невозможна
+```php urf-8
+array(
+   'errcode' => 2,
+   'errmsg' => 'Cant delete',
+)
+```
+Объект не найден:
+```php urf-8
+array(
+   'errcode' => 1,
+   'errmsg' => 'The announce does not exist.',
+)
+```
+
+***
+
+## realty.addAnnounce 
+
+Добавление объявления о продаже 
+
+**Параметры:**
+```php utf-8
+array(
+	'flatId' => 'Id планировки', 
+	'agencyId' => 'Id Агентсва недвижимости',
+	'floors' => array([список номеров этажей](int)),,
+	'price' => 'Стоимость, руб.',
+	'square' => 'Площадь',
+)
+```
+Предустановленное поведение:
+1. Тип цены  RealtyObjectAnnounce::PRICETYPE_FULL (полная стоимсость)
+2. Статус RealtyObjectAnnounce::STATUS_VISIBLE (видимое)
+3. Цены за кв.метр и полная стоимость расчитываются автоматически с округлением до 2х десятичных знаков
+
+**Возвращает:**
+Успешно:
+```php urf-8
+array(
+   'message' => 'Added',
+   'assignedId' => 'Id созданного объявления',
+)
+```
+Неверный формат данных:
+```php urf-8
+array(
+   'errcode' => 1,
+   'errmsg' => 'Wrong input data. Need an array, and was given [тип пришедших данных]',
+)
+```
+Элементы данных не прошли валидацию:
+```php urf-8
+array(
+   'errcode' => 2,
+   'errmsg' => 'The option "..." is invalid',
+)
+```
+Планировка не найдена:
+```php urf-8
+array(
+   'errcode' => 3,
+   'errmsg' => 'The flat does not exist.',
+)
+```
+Агенство недвижимости не найдено:
+```php urf-8
+array(
+   'errcode' => 4,
+   'errmsg' => 'The agency does not exist.',
+)
+```
+Во время создания объявления возникли ошибки:
+```php urf-8
+array(
+   'errcode' => 5,
+   'errmsg' => 'An error has occurred. "Errors"',
+)
+```
+## realty.editAnnounce
+
+Редактирование объявления о продаже 
+
+**Параметры:**
+Id объявления о продаже для редактирования
+```php utf-8
+array(
+	'flatId' => 'Id планировки', 
+	'agencyId' => 'Id Агентсва недвижимости',
+	'floors' => array([список номеров этажей](int)),,
+	'price' => 'Стоимость, руб.',
+	'square' => 'Площадь',
+)
+```
+Предустановленное поведение:
+1. Тип цены  RealtyObjectAnnounce::PRICETYPE_FULL (полная стоимсость)
+2. Статус RealtyObjectAnnounce::STATUS_VISIBLE (видимое)
+3. Цены за кв.метр и полная стоимость расчитываются автоматически с округлением до 2х десятичных знаков
+
+**Возвращает:**
+Успешно:
+```php urf-8
+array(
+   'message' => 'Changed',
+   'changedId' => 'Id обновленного объявления',
+)
+```
+Id объявления для редактирования должно быть больше 0:
+```php urf-8
+array(
+   'errcode' => 1,
+   'errmsg' => 'Realty object identifier must be greater than zero.',
+)
+```
+Объявление не найдено:
+```php urf-8
+array(
+   'errcode' => 2,
+   'errmsg' => 'The announce does not exist.',
+)
+```
+Неверный формат данных:
+```php urf-8
+array(
+   'errcode' => 3,
+   'errmsg' => 'Wrong input data. Need an array, and was given [тип пришедших данных]',
+)
+```
+Элементы данных не прошли валидацию:
+```php urf-8
+array(
+   'errcode' => 4,
+   'errmsg' => 'The option "..." is invalid',
+)
+```
+Планировка не найдена:
+```php urf-8
+array(
+   'errcode' => 5,
+   'errmsg' => 'The flat does not exist.',
+)
+```
+Агенство недвижимости не найдено:
+```php urf-8
+array(
+   'errcode' => 6,
+   'errmsg' => 'The agency does not exist.',
+)
+```
+Во время создания объявления возникли ошибки:
+```php urf-8
+array(
+   'errcode' => 7,
+   'errmsg' => 'An error has occurred. "Errors"',
+)
+```
