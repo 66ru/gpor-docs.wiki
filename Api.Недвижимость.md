@@ -1,13 +1,99 @@
 ## realty.upload 
 
-* realty.doska
+Добавление объектов новостроек и застройщиков
+
+**Параметры:**
+```php utf-8
+array(
+  'objects' => array(
+            0 => array(
+         	'name' => 'Название',
+        	'completed' => 'Дом сдан',
+        	'site' => 'Сайт объекта',
+        	'materials' => 'Материал',
+        	'developerId' => 'Застройщик',
+        	'address' => 'Адрес',
+        	'yandexmap_latitude' => 'Широта',
+                'yandexmap_longitude' => 'Долгота'
+     		'cityId'   => 'Город',
+		'districtId'   => 'Район',
+        	'text' => 'Описание',
+        	'status' => 'Статус',
+        	'prices' => 'Цены',
+        	'collectionId' => 'Коллекция файлов',              
+                 ),
+            ....
+            ),
+  'developers' => array(
+            0 => array(
+        	'name' => 'Название',
+        	'logo' => 'Логотип',
+        	'contacts' => 'Контакты',
+        	'site' => 'Сайт',
+        	'text' => 'Описание',
+        	'status' => 'Статус',
+                 ),
+            ....
+            )
+)
+```
+**Возвращает:**
+
+Успешно:
+```php urf-8
+array(
+   'errcode' => 0
+)
+```
+Массивы новостроек или застройщиков не найдены
+```php urf-8
+array(
+   'errcode' => 1,
+   'errmsg' => 'objects or developers not defined: [Распечатает пришедшие данные]',
+)
+```
+Во время создание застройщика произошла ошибка
+```php urf-8
+array(
+   'errcode' => 1,
+   'errmsg' => '[Тут будет ошибка]',
+)
+```
+Во время создание новостройки произошла ошибка
+```php urf-8
+array(
+   'errcode' => 1,
+   'errmsg' => '[Тут будет ошибка]',
+)
+```
+
+***
+
+## realty.doska
+
+Импорт данных с доски. Данные сохранятся сюда Yii::app()->params['inlineStaticDir']."/realty/doska-data-import.json"
+
+**Параметры:**
+
+Серриализованные JSON объект
+
+**Возвращает:**
+
+Успешно:
+```php urf-8
+  (string) 'ок'
+```
+Невозможно создать папку
+```php urf-8
+array(
+   'errcode' => 1,
+   'errmsg' => 'Cant create '.Yii::app()->params['inlineStaticDir']."/realty/",
+)
 
  
 ## realty.objectList 
 
-
 Возвращает список новостроек
-
 
 **Параметры:** Нет
 
@@ -51,7 +137,6 @@
   8 => 'сборно-монолитный железобетон',
 
 ```
-***
 
 ## realty.flatListOfObject 
 
@@ -78,9 +163,13 @@ array(
 ));
 
 ```
-
-***
-
+Идентификатор объекта должен быть больше нуля
+```php urf-8
+array(
+   'errcode' => 1,
+   'errmsg' => 'Realty object identifier must be greater than zero.',
+)
+```
 
 ## realty.stageListOfObject 
 
@@ -103,13 +192,15 @@ array(
 	'phase'   => 'Стадия строительства',
 	'status'   => 'Статус',
 	'orderNum' => 'Порядковый номер',
-);
-
-));
-
+)
 ```
-
-***
+Идентификатор объекта должен быть больше нуля
+```php urf-8
+array(
+   'errcode' => 1,
+   'errmsg' => 'Realty object identifier must be greater than zero.',
+)
+```
 
 ## realty.announceListOfObject 
 
@@ -140,8 +231,13 @@ array(
 )
 
 ```
-
-***
+Идентификатор объекта должен быть больше нуля
+```php urf-8
+array(
+   'errcode' => 1,
+   'errmsg' => 'Realty object identifier must be greater than zero.',
+)
+```
 
 ## realty.deleteAnnounce 
 
