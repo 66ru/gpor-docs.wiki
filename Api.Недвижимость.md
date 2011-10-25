@@ -53,9 +53,93 @@
 ```
 ***
 
-* realty.flatListOfObject 
-* realty.stageListOfObject 
-* realty.announceListOfObject 
+## realty.flatListOfObject 
+
+Список планировок новостройки
+
+**Параметры: ** objectId (int) - Id объекта новостройки
+
+**Возвращает:**
+
+```php urf-8
+array(
+	'id'	=> 'Id планировки',
+	'objectId' => 'Id объекта',
+	'stageId' => 'Id очереди',
+	'name'	=> 'Название планировки',
+	'floors' => ,
+	'rooms'	=> 'Количество комнат',
+	'balcony' => 'Количество балконов',
+	'bathroom' => 'Количество ван',
+	'2levels' => 'Двухуровневая' [True / False],
+	'square' => 'Общая площадь',
+	'squareLiving' => 'Жилая площадь',
+	'squareKitchen'	=> 'Площадь кухни'
+));
+
+```
+
+***
+
+
+## realty.stageListOfObject 
+
+Список очередей новостройки
+
+**Параметры: ** objectId (int) - Id объекта новостройки
+
+**Возвращает:**
+
+```php urf-8
+array(
+	'id'	=> 'Id очереди',
+	'objectId' => 'Id объекта',
+	'name' => 'Название',
+	'dateBeginKvartal' => 'Начало строительства',
+	'dateBeginYear' => 'Год начала строительства',
+	'dateEndKvartal' => 'Окончание строительства',
+	'dateEndYear' => 'Год окончания строительства',
+	'floors' => array([список номеров этажей](int)),
+	'phase'   => 'Стадия строительства',
+	'status'   => 'Статус',
+	'orderNum' => 'Порядковый номер',
+);
+
+));
+
+```
+
+***
+
+## realty.announceListOfObject 
+
+Список объявлений новостройки
+
+**Параметры: ** objectId (int) - Id объекта новостройки
+
+**Возвращает:**
+
+```php urf-8
+array(
+	'id' => 'Id объявления',
+	'flatId' => 'Id планировки', 
+	'stageId' => 'Id очереди',
+	'objectId' => 'Id объекта',
+	'collectionId' => 'Id Коллекции файлов',
+	'agencyId' => 'Id Агентсва недвижимости',
+	'agencyName' => 'Название Агентсва недвижимости'
+	'floors' => array([список номеров этажей](int)),,
+	'price' => 'Стоимость, руб.',
+	'priceTypeId' => 'Id Типа стоимости',
+	'priceType' => 'Тип цены' ['за м кв.', 'за всю площадь'],,
+	'priceMeter' => 'Стоимость м.кв.',
+	'priceFull' => 'Стоимость всей квартиры',
+	'squareKitchen' => 'Площадь кухни',
+	'squareLiving' => 'Жилая площадь',
+	'square' => 'Площадь',
+)
+
+```
 * realty.deleteAnnounce 
 * realty.addAnnounce 
 * realty.editAnnounce
