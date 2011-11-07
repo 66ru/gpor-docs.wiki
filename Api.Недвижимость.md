@@ -12,7 +12,8 @@ array(
         	'site' => 'Сайт объекта',
         	'materials' => 'Материал',
         	'developerId' => 'Застройщик',
-        	'address' => 'Адрес',
+        	'street' => 'Улица',
+        	'house' => 'Дом',
         	'yandexmap_latitude' => 'Широта',
                 'yandexmap_longitude' => 'Долгота'
      		'cityId'   => 'Город',
