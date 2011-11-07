@@ -40,27 +40,27 @@ array(
 **Возвращает:**
 
 Успешно:
-```php urf-8
+```php utf-8
 array(
    'errcode' => 0
 )
 ```
 Массивы новостроек или застройщиков не найдены
-```php urf-8
+```php utf-8
 array(
    'errcode' => 1,
    'errmsg' => 'objects or developers not defined: [Распечатает пришедшие данные]',
 )
 ```
 Во время создание застройщика произошла ошибка
-```php urf-8
+```php utf-8
 array(
    'errcode' => 1,
    'errmsg' => '[Тут будет ошибка]',
 )
 ```
 Во время создание новостройки произошла ошибка
-```php urf-8
+```php utf-8
 array(
    'errcode' => 1,
    'errmsg' => '[Тут будет ошибка]',
@@ -78,11 +78,11 @@ array(
 **Возвращает:**
 
 Успешно:
-```php urf-8
+```php utf-8
   (string) 'ок'
 ```
 Невозможно создать папку
-```php urf-8
+```php utf-8
 array(
    'errcode' => 1,
    'errmsg' => 'Cant create '.Yii::app()->params['inlineStaticDir']."/realty/",
@@ -144,7 +144,7 @@ array(
 
 **Возвращает:**
 
-```php urf-8
+```php utf-8
 array(
 	'id'	=> 'Id планировки',
 	'objectId' => 'Id объекта',
@@ -162,7 +162,7 @@ array(
 
 ```
 Идентификатор объекта должен быть больше нуля
-```php urf-8
+```php utf-8
 array(
    'errcode' => 1,
    'errmsg' => 'Realty object identifier must be greater than zero.',
@@ -177,7 +177,7 @@ array(
 
 **Возвращает:**
 
-```php urf-8
+```php utf-8
 array(
 	'id'	=> 'Id очереди',
 	'objectId' => 'Id объекта',
@@ -193,7 +193,7 @@ array(
 )
 ```
 Идентификатор объекта должен быть больше нуля
-```php urf-8
+```php utf-8
 array(
    'errcode' => 1,
    'errmsg' => 'Realty object identifier must be greater than zero.',
@@ -208,7 +208,7 @@ array(
 
 **Возвращает:**
 
-```php urf-8
+```php utf-8
 array(
 	'id' => 'Id объявления',
 	'flatId' => 'Id планировки', 
@@ -230,7 +230,7 @@ array(
 
 ```
 Идентификатор объекта должен быть больше нуля
-```php urf-8
+```php utf-8
 array(
    'errcode' => 1,
    'errmsg' => 'Realty object identifier must be greater than zero.',
@@ -246,21 +246,21 @@ array(
 **Возвращает:**
 
 Успешно:
-```php urf-8
+```php utf-8
 array(
    'message' => 'Deleted',
    'deletedId' => 'Id удаленного объекта',
 )
 ```
 Операция удаления невозможна
-```php urf-8
+```php utf-8
 array(
    'errcode' => 2,
    'errmsg' => 'Cant delete',
 )
 ```
 Объект не найден:
-```php urf-8
+```php utf-8
 array(
    'errcode' => 1,
    'errmsg' => 'The announce does not exist.',
@@ -292,42 +292,42 @@ array(
 **Возвращает:**
 
 Успешно:
-```php urf-8
+```php utf-8
 array(
    'message' => 'Added',
    'assignedId' => 'Id созданного объявления',
 )
 ```
 Неверный формат данных:
-```php urf-8
+```php utf-8
 array(
    'errcode' => 1,
    'errmsg' => 'Wrong input data. Need an array, and was given [тип пришедших данных]',
 )
 ```
 Элементы данных не прошли валидацию:
-```php urf-8
+```php utf-8
 array(
    'errcode' => 2,
    'errmsg' => 'The option "..." is invalid',
 )
 ```
 Планировка не найдена:
-```php urf-8
+```php utf-8
 array(
    'errcode' => 3,
    'errmsg' => 'The flat does not exist.',
 )
 ```
 Агенство недвижимости не найдено:
-```php urf-8
+```php utf-8
 array(
    'errcode' => 4,
    'errmsg' => 'The agency does not exist.',
 )
 ```
 Во время создания объявления возникли ошибки:
-```php urf-8
+```php utf-8
 array(
    'errcode' => 5,
    'errmsg' => 'An error has occurred. "Errors"',
@@ -361,56 +361,56 @@ array(
 **Возвращает:**
 
 Успешно:
-```php urf-8
+```php utf-8
 array(
    'message' => 'Changed',
    'changedId' => 'Id обновленного объявления',
 )
 ```
 Id объявления для редактирования должно быть больше 0:
-```php urf-8
+```php utf-8
 array(
    'errcode' => 1,
    'errmsg' => 'Realty object identifier must be greater than zero.',
 )
 ```
 Объявление не найдено:
-```php urf-8
+```php utf-8
 array(
    'errcode' => 2,
    'errmsg' => 'The announce does not exist.',
 )
 ```
 Неверный формат данных:
-```php urf-8
+```php utf-8
 array(
    'errcode' => 3,
    'errmsg' => 'Wrong input data. Need an array, and was given [тип пришедших данных]',
 )
 ```
 Элементы данных не прошли валидацию:
-```php urf-8
+```php utf-8
 array(
    'errcode' => 4,
    'errmsg' => 'The option "..." is invalid',
 )
 ```
 Планировка не найдена:
-```php urf-8
+```php utf-8
 array(
    'errcode' => 5,
    'errmsg' => 'The flat does not exist.',
 )
 ```
 Агенство недвижимости не найдено:
-```php urf-8
+```php utf-8
 array(
    'errcode' => 6,
    'errmsg' => 'The agency does not exist.',
 )
 ```
 Во время создания объявления возникли ошибки:
-```php urf-8
+```php utf-8
 array(
    'errcode' => 7,
    'errmsg' => 'An error has occurred. "Errors"',
