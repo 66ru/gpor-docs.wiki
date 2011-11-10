@@ -88,7 +88,7 @@ array(
    'errcode' => 1,
    'errmsg' => 'Cant create '.Yii::app()->params['inlineStaticDir']."/realty/",
 )
-
+```
  
 ## realty.objectList 
 
@@ -107,7 +107,9 @@ array(
 	'materials' => 'Материал' => array(key => value) // Смотри ниже
 	'developerId' => 'Id застройщика',
 	'developer' => 'Название застройщика',
-	'address' => 'Адрес',
+	'address' => 'Полный адрес',
+	'street' => 'Улица',
+	'house' => 'Дом',
 	'cityId'   => 'Id Города',
 	'city'   => 'Название Город',
 	'districtId'   => 'Id Района',
