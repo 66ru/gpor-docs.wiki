@@ -1,4 +1,3 @@
-
 ***
 
 # admin.getBrandingRules 
@@ -12,7 +11,7 @@ array(
     orderNum => // порядок
 )
 ```
-# admin.getBrandingThemes 
+# admin.getActiveBrandingThemes 
 Возвращает массив активных тем сайта.
 ```mysql utf8
   `id` 
@@ -28,6 +27,13 @@ array(
   `blockTitle` показывать или нет блок с тайтлом \ поиском
   `blockWeather` показывать или нет блок с погодой 
   `blockCurrents` показывать или нет блок с курсом валют
-  `collectionId` 
-  `collectionItems` array с картинками в шапку (если несколько - следует выбрать случайную, использовать sourceSrc) 
+  `footerBgColor` цвет бекграунда футера hex rgb color 
+  `items` array с эелементами в шапку 
+                   array(
+                        'html' html текст элемента если есть
+                        'image' урл картинки элемента если есть
+                        'position' позиционирование элемента (left, right, center)
+                        ),
+                        ...
+
 ```
