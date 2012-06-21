@@ -64,6 +64,6 @@ array {
 ```php utf-8 
 array {
   'errcode' => int, код ошибки или 0
-  'errstr' => string, optional, текст ошибки (в случае успеха этой строки нет)
+  'errstr' => string, optional, текст ошибки
 }
 ```
