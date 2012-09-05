@@ -17,8 +17,26 @@
 array(
 [1]=> array(
 'id'=>0,
-'name'=>'name',
-'synonym'=>'synonym'
+'name'=>string,
+'synonym'=>string
+)
+```
+
+## afisha.listMovies
+Получить список фильмов.
+
+**Параметры:**  
+Отсутствуют
+
+**Возвращает:**  
+```php 
+array(
+[1]=> array(
+'id'=>integer,
+'title'=>string,
+'originalTitle'=>string,
+'synonym'=>string,
+'edited'=>string,
 )
 ```
 
