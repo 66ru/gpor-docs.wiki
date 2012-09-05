@@ -6,6 +6,22 @@
 * afisha - afisha.postMovie
 * afisha - afisha.postSeances
 
+## afisha.listPlaces
+Получить список кинотеатров.
+
+**Параметры:**  
+Отсутствуют
+
+**Возвращает:**  
+```php 
+array(
+[1]=> array(
+'id'=>0,
+'name'=>'name',
+'synonym'=>'synonym'
+)
+```
+
 ## comment.rateComment
 Выставить оценку комментарию.
 
