@@ -59,37 +59,68 @@ array(
 ```php 
 array(
     [id]=> array(
-    'id'=>integer,
-    'name'=>string,
+        'id'=>integer,
+        'name'=>string,
+    )
 )
 ```
 
-## comment.rateComment
-Выставить оценку комментарию.
+## afisha.postMovie
+Добавить фильм.
 
 **Параметры:**  
-В качестве параметра передаётся объект, тип stdClass, свойства:
-
-1. integer commentId.  ID комментария
-
-2. integer restrictedUserId. ID пользователя, который поставил оценку
-
-3. integer mark. Оценка (1, -1)
-
-4. string rateTime. Дата/Время оценки (2010-01-01 01:00:00).
-
+В качестве параметра передаётся массив с фильмами:
 ```php
-$params = new stdClass();
-$params->commentId = 148;
-$params->restrictedUserId = 37267;
-$params->mark = 1;
-$params->rateTime = '2010-01-01 01:00:00';
+array(
+    0=>array(
+        'externalId'=>integer, //опциональный, для редактирования уже существующего фильма
+        'name'=>string,
+        'text'=>string,
+        'genre'=>string,
+        'year'=>integer,
+        'director'=>string,
+        'starring'=>string,
+        'country'=>string,
+        'duration'=>integer,
+        'logoUrl'=>integer, //Опциональный, абсолютный путь до картинки
+    )
+)
 ```
 
 **Возвращает:**  
 ```php 
 array(
-'errcode' => 0,
-'success' => boolean,
+    [id]=> array(
+        'id'=>integer,
+        'title'=>string,
+        'synonym'=>string,
+        'originalTitle'=>string,
+    )
+)
+```
+
+## afisha.postSeances
+Добавить сеансы кино.
+
+**Параметры:**  
+В качестве параметра передаётся массив с сеансами:
+```php
+array(
+    0=>array(
+        'placeId'=>integer, //Id кинотеатра
+        'movieId'=>integer, //Id фильма
+        'seanceTime'=>integer, 
+        'purchaseLink'=>string, //ссылка на покупку билетов
+    )
+)
+```
+
+**Возвращает:**  
+```php 
+array(
+    [id]=> array(
+        'id'=>integer,
+        'name'=>string,
+    )
 )
 ```
