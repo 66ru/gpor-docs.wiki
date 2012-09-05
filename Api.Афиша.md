@@ -40,6 +40,28 @@ array(
 )
 ```
 
+## afisha.postPlace
+Добавить кинотеатр.
+
+**Параметры:**  
+В качестве параметра передаётся массив с кинотеатрами:
+```php
+array(
+    0=>array(
+        'name'=>string,
+    )
+)
+```
+
+**Возвращает:**  
+```php 
+array(
+[1]=> array(
+'id'=>integer,
+'name'=>string,
+)
+```
+
 ## comment.rateComment
 Выставить оценку комментарию.
 
