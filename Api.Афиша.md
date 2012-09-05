@@ -15,10 +15,11 @@
 **Возвращает:**  
 ```php 
 array(
-[1]=> array(
-'id'=>0,
-'name'=>string,
-'synonym'=>string
+    [1]=> array(
+        'id'=>0,
+        'name'=>string,
+        'synonym'=>string
+    )
 )
 ```
 
@@ -31,12 +32,13 @@ array(
 **Возвращает:**  
 ```php 
 array(
-[1]=> array(
-'id'=>integer,
-'title'=>string,
-'originalTitle'=>string,
-'synonym'=>string,
-'edited'=>string,
+    [1]=> array(
+        'id'=>integer,
+        'title'=>string,
+        'originalTitle'=>string,
+        'synonym'=>string,
+        'edited'=>string,
+    )
 )
 ```
 
@@ -56,9 +58,9 @@ array(
 **Возвращает:**  
 ```php 
 array(
-[1]=> array(
-'id'=>integer,
-'name'=>string,
+    [id]=> array(
+    'id'=>integer,
+    'name'=>string,
 )
 ```
 
