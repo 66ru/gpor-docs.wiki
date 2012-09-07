@@ -117,10 +117,5 @@ array(
 
 **Возвращает:**  
 ```php 
-array(
-    [id]=> array(
-        'id'=>integer,
-        'name'=>string,
-    )
-)
+ничего
 ```
