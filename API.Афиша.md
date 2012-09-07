@@ -75,14 +75,14 @@ array(
     0=>array(
         'externalId'=>integer, //опциональный, для редактирования уже существующего фильма
         'name'=>string,
-        'text'=>string,
-        'genre'=>string,
-        'year'=>integer,
-        'director'=>string,
-        'starring'=>string,
-        'country'=>string,
-        'duration'=>integer,
-        'logoUrl'=>integer, //Опциональный, абсолютный путь до картинки
+        'text'=>string,        //опциональный
+        'genre'=>string,       //опциональный
+        'year'=>integer,       //опциональный
+        'director'=>string,    //опциональный
+        'starring'=>string,    //опциональный
+        'country'=>string,     //опциональный
+        'duration'=>integer,   //опциональный
+        'logoUrl'=>integer,    //опциональный, абсолютный путь до картинки
     )
 )
 ```
