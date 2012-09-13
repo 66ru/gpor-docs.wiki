@@ -116,7 +116,7 @@ array(
 
 **Параметры:**  
 ```php
-array(                        // Массив новостей
+array(
     0 => object {
         [news] => array(
             [id] => integer                     // optional, id новости
@@ -138,7 +138,7 @@ array(                        // Массив новостей
             [containPhoto] => boolean           // В новости есть фотографии?
             [containVideo] => boolean           // В новости есть видео?
             [containAudio] => boolean           // В новости есть аудио?
-            [online]                            // optional, состояния онлайн трансляции (0-нет, 1-идет, 2-закончена)
+            [online] => integer                 // optional, состояния онлайн трансляции (0-нет, 1-идет, 2-закончена)
             [collection] => integer             // id коллекции
             [image] => string                   // имя картинки
             [wideImage] => string               // имя широкой картинки
@@ -160,40 +160,52 @@ array(
 ```
 
 ## news.postLinkatorRule
-qwe
+Опубликовать правило линкатора
 
 **Параметры:**  
 ```php
 array(
-    0 => object
+    0 => object {
+        [link] => array(         // Данные ссылки
+            [id] => integer          // Id правила
+            [groupId] => integer     // Id группы
+            [anchor] => string       // Маска
+            [link] => string         // Ссылка
+            [position] => integer    // Позиция замены
+        )
+    }
 )
 ```
 
 **Возвращает:**  
 ```php 
 array(
-    [1]=> array(
-        'id'=>0,
-    )
+    [errcode] => 0            // код ошибки 0 - нет ошибки
+    [linkid] => integer       // Id правила линкатора
 )
 ```
 
 ## news.postLinkatorGroup
-qwe
+Опубликовать группу линкатора
 
 **Параметры:**  
 ```php
 array(
-    0 => object
+    0 => object {
+        [linkGroup] => array(    // данные группы
+            [id] => integer          // Id правила
+            [name] => string         // Имя группы
+            [orderNum] => integer    // optional, порядковый номер
+        )
+    }
 )
 ```
 
 **Возвращает:**  
 ```php 
 array(
-    [1]=> array(
-        'id'=>0,
-    )
+    [errcode] => 0            // код ошибки 0 - нет ошибки
+    [groupid] => integer      // Id группы правил линкатора
 )
 ```
 
