@@ -94,7 +94,7 @@ array(
 **Параметры:**  
 ```php
 array(
-    0 => integer,             // Количество новостей
+    0 => integer,             // количество новостей
     1 => array(               // список полей модели
         0 => string
         ...
@@ -210,37 +210,75 @@ array(
 ```
 
 ## news.listMainSections
-qwe
+Получить список рубрик на главной
 
 **Параметры:**  
 Отсутствуют
 
 **Возвращает:**  
+Список рубрик
 ```php 
 array(
-    [1]=> array(
-        'id'=>0,
-    )
+    0 => array               // Отдельная рубрика
+        [id] => integer
+        [name] => string         // Название
+        [mark] => integer        // Пометить цветом
+        [sectionId] => integer   // Id рубрики
+        [orderNum] => integer    // Порядок сортировки
+        [status] => integer      // Статус (0-скрыта, 1-видима)
+        [color] => integer       // Цвет подсветки
+        [_section] => array(     // дополнительные поля рубрики
+            [link] => string         // ссылка на рубрику
+        ),
+        [params] => array(       // список дополнительных параметров
+            ...
+        )
+    ),
+    ...
 )
 ```
 
 ## news.listTopNews
-qwe
+самые просматриваемые/комментируемые новости за период с возможностью фильтрации по рубрике
 
 **Параметры:**  
 ```php
 array(
-    0 => integer,
-    1 => object
+    0 => integer,             // количество новостей
+    1 => array(
+        [type] => string          // 'views'-по просмотрам, 'comments'-по комментированиям
+        [startDate] => string     // optional, начало периода 'YYYY-mm-dd HH:ii:ss', 
+        [endDate] => string       // optional, конец периода 'YYYY-mm-dd HH:ii:ss', 
+        [sectionId] => integer    // optional, Id рубрики
+    )
 )
 ```
 
 **Возвращает:**  
+Для ```type = 'views'```:
 ```php 
-array(
-    [1]=> array(
-        'id'=>0,
-    )
+array(                        // Массив новостей
+    0 => array(
+        [id] => integer           // Id новости
+        [title] => string         // Заголовок
+        [link] => stting          // Ссылка на новость
+        [totalViews] => integer   // Общее количество просмотров
+        [views] => integer        // Количество просмотров за период
+    ),
+    ...
+)
+```
+Для ```type = 'comments'```:
+```php 
+array(                        // Массив новостей
+    0 => array(
+        [id] => integer           // Id новости
+        [title] => string         // Заголовок
+        [link] => stting          // Ссылка на новость
+        [totalViews] => integer   // Общее количество комментариев
+        [comments] => integer     // Количество комментариев за период
+    ),
+    ...
 )
 ```
 
