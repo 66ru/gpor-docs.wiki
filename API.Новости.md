@@ -112,21 +112,50 @@ array(
 ```
 
 ## news.postNews
-qwe
+Опубликовать новость
 
 **Параметры:**  
 ```php
-array(
-    0 => object
+array(                        // Массив новостей
+    0 => object {
+        [news] => array(
+            [id] => integer                     // optional, id новости
+            [createTime] => integer             // Время создания
+            [postTime] => integer               // Время публикации
+            [title] => string                   // Заголовок
+            [annotation] => string              // Аннотация
+            [content] => string                 // Текст
+            [photoreportageTitle] => string     // Заголовок фоторепортажа
+            [photographerName] => string        // Имя фотографа
+            [photographerLink] => string        // Ссылка на фотографа
+            [forceCreateTime] => boolean        // optional, true - не изменять время публикации с прошедшего на текущее
+            [forceStatus] => integer            // optional, статус (0-скрыта, 1-главная, 2-простая, 3-специальная, 4-первая)
+            [sectionId] => integer              // optional, id рубрики
+            [interview] => boolean              // optional, есть интервью?
+            [infograph] => boolean              // есть инфографика?
+            [toNewsAggregators] => boolean      // отдавать в агрегаторы новостей?
+            [comment] => string                 // Комметарии редакции
+            [containPhoto] => boolean           // В новости есть фотографии?
+            [containVideo] => boolean           // В новости есть видео?
+            [containAudio] => boolean           // В новости есть аудио?
+            [online]                            // optional, состояния онлайн трансляции (0-нет, 1-идет, 2-закончена)
+            [collection] => integer             // id коллекции
+            [image] => string                   // имя картинки
+            [wideImage] => string               // имя широкой картинки
+            [tags] => array(                    // optional, список тегов
+                0 => string
+                ...
+            )
+        )
+    }
 )
 ```
 
 **Возвращает:**  
 ```php 
 array(
-    [1]=> array(
-        'id'=>0,
-    )
+    [errcode] => 0            // код ошибки 0 - нет ошибки
+    [newsid] => integer       // Id новости
 )
 ```
 
