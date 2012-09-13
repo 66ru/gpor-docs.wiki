@@ -25,7 +25,8 @@ array(
 array(
     true                       // true или код и текст ошибки
 )
-``` 
+```
+
 
 ## banki.cleanCurrency
 **Параметры:**  
