@@ -1,5 +1,3 @@
-Описать 
-
 * news - news.listNews
 * news - news.countNews 
 * news - news.listNewsSections 
@@ -19,12 +17,20 @@ qwe
 **Параметры:**  
 ```php
 array(
-    0 => string,
-    1 => array(
-    ),
-    2 => array(
-    ),
-    3 => object
+    0 => string               // optional, название модели новостей, (def: News)
+    1 => array(               // deprecated
+        [type] => string          // тип данных (нр number,array)
+        [value] =>                // значение по типу
+        [field] => string         // имя поля в модели
+    )
+    2 => array(               // список полей модели
+        0 => string
+        ...
+    )
+    3 => object{              // критерии выборки новостей
+        'limit' => integer        // optional, сколько новостей (def: 500)
+        'offset' => integer       // optional, с какой новости брать (def: 0)
+    }
 )
 ```
 
