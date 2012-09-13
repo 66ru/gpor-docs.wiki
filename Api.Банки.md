@@ -1,6 +1,5 @@
 * banki.setCurrency 
 * banki.cleanCurrency 
-* banki.setCreditIndex 
 * banki.getBankUrls
 * banki.getBanksList
 
