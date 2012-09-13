@@ -11,11 +11,20 @@
 ```php
 array(
     0 => object{
+        [id] => integer        // Id банка
+        [usdBye] => float      // Курс покупки доллара
+        [usdSale] => float     // Курс продажи доллара
+        [eurBye] => float      // Курс покупки евро
+        [eurSale] => float     // Курс продажи евро
     }
 )
 ```
-
-**Возвращает:**  
+**Возвращает:** 
+```php
+array(
+    true                       // true или код и текст ошибки
+)
+``` 
 
 ## banki.cleanCurrency
 **Параметры:**  
@@ -27,6 +36,11 @@ array(
 ```
 
 **Возвращает:**  
+```php
+array(
+    true                       // true или код и текст ошибки
+)
+``` 
 
 ## banki.setCreditIndex
 **Параметры:**  
@@ -38,12 +52,22 @@ array(
 ```
 
 **Возвращает:**  
+```php
+array(
+    true                       // true или код и текст ошибки
+)
+``` 
 
 ## banki.getBankUrls
 **Параметры:**
 Отсутствуют 
 
 **Возвращает:**
+```php
+array(
+    true                       // true или код и текст ошибки
+)
+``` 
 
 ## banki.getBanksList
 Получить список банков для обновления их на старом сайте.
