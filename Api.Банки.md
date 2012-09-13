@@ -45,38 +45,28 @@ array(
 array(
     true                       // true или код и текст ошибки
 )
-``` 
-
-
-## banki.setCreditIndex
-**Параметры:**  
-```php
-array(
-    0 => object{
-    }
-)
 ```
 
-**Возвращает:**  
-```php
-array(
-    true                       // true или код и текст ошибки
-)
-``` 
 
 ## banki.getBankUrls
+Получить список человекопонятных URL отображаемых банков
+
 **Параметры:**
 Отсутствуют 
 
 **Возвращает:**
 ```php
 array(
-    true                       // true или код и текст ошибки
+    0 => array(
+        [id] => integer        // Id банка
+        [url] => string        // Url банка
+    ),
+    ...
 )
-``` 
+```
 
 ## banki.getBanksList
-Получить список банков для обновления их на старом сайте.
+Получить список банков для обновления их на старом сайте
 
 **Параметры:**  
 Отсутствуют
@@ -84,9 +74,21 @@ array(
 **Возвращает:**  
 ```php 
 array(
-    [1]=> array(
-        Все параметры модели банка,
-        `logoAbsoluteUrl` => 'URL до логотипа банка'
-    )
+    0 => array(
+        [id] => integer                // Id банка
+        [name] => string               // Название
+        [full_name] => string          // Полное название
+        [license] => string            // Номер лицензии
+        [phone] => string              // Телефоны
+        [address] => string            // Адрес головного офиса
+        [logo] => string               // Лого
+        [site] => string               // Сайт
+        [description] => string        // Описание
+        [tariff] => string             // Тариф
+        [url] => string                // URL банка
+        [numOrder] => integer          // порядковый номер
+        [logoAbsoluteUrl] => string    // Абсолютный URL до логотипа банка
+    ),
+    ...
 )
 ```
