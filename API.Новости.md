@@ -12,16 +12,16 @@
 
 
 ## news.listNews
-qwe
+Получить список новостей
 
 **Параметры:**  
 ```php
 array(
     0 => string               // optional, название модели новостей, (def: News)
-    1 => array(               // deprecated
+    1 => array(               // условия выборки
         [type] => string          // тип данных (нр number,array)
-        [value] =>                // значение по типу
         [field] => string         // имя поля в модели
+        [value] =>                // значение
     )
     2 => array(               // список полей модели
         0 => string
@@ -35,22 +35,25 @@ array(
 ```
 
 **Возвращает:**  
+Список новостей
 ```php 
 array(
-    [1]=> array(
-        'id'=>0,
-    )
+    0 => array                // Отдельная новость
+    ...
 )
 ```
 
 ## news.countNews
-qwe
+Получить количество новостей
 
 **Параметры:**  
 ```php
 array(
-    0 => string,
-    1 => array(
+    0 => string               // optional, название модели новостей, (def: News)
+    1 => array(               // условия выборки
+        [type] => string          // тип данных (нр number,array)
+        [field] => string         // имя поля в модели
+        [value] =>                // значение
     )
 )
 ```
@@ -58,9 +61,8 @@ array(
 **Возвращает:**  
 ```php 
 array(
-    [1]=> array(
-        'id'=>0,
-    )
+    [errcode] => 0
+    [newsCount] => integer    // Количество новостей
 )
 ```
 
