@@ -61,7 +61,7 @@ array(
 **Возвращает:**  
 ```php 
 array(
-    [errcode] => 0            // код ошибки 0 - нет ошибки
+    [errcode] => integer      // код ошибки 0 - нет ошибки
     [newsCount] => integer    // Количество новостей
 )
 ```
@@ -154,7 +154,7 @@ array(
 **Возвращает:**  
 ```php 
 array(
-    [errcode] => 0            // код ошибки 0 - нет ошибки
+    [errcode] => integer      // код ошибки 0 - нет ошибки
     [newsid] => integer       // Id новости
 )
 ```
@@ -180,7 +180,7 @@ array(
 **Возвращает:**  
 ```php 
 array(
-    [errcode] => 0            // код ошибки 0 - нет ошибки
+    [errcode] => integer      // код ошибки 0 - нет ошибки
     [linkid] => integer       // Id правила линкатора
 )
 ```
@@ -204,7 +204,7 @@ array(
 **Возвращает:**  
 ```php 
 array(
-    [errcode] => 0            // код ошибки 0 - нет ошибки
+    [errcode] => integer      // код ошибки 0 - нет ошибки
     [groupid] => integer      // Id группы правил линкатора
 )
 ```
@@ -283,39 +283,50 @@ array(                        // Массив новостей
 ```
 
 ## news.getNewsStat
-qwe
+кол-во просмотров/комментариев новостей за период
 
 **Параметры:**  
 ```php
 array(
-    0 => object
+    0 => array(
+        [type] => string          // 'views'-по просмотрам, 'comments'-по комментированиям
+        [startDate] => string     // optional, начало периода 'YYYY-mm-dd HH:ii:ss', 
+        [endDate] => string       // optional, конец периода 'YYYY-mm-dd HH:ii:ss', 
+        [sectionId] => integer    // optional, Id рубрики
+    )
 )
 ```
 
 **Возвращает:**  
 ```php 
 array(
-    [1]=> array(
-        'id'=>0,
-    )
+    [total] => integer    // количество просмотров/комментирований
 )
 ```
 
 ## news.postNewsOnline
-qwe
+Опубликовать комментарий к онлайн-репортажу
 
 **Параметры:**  
 ```php
 array(
-    0 => object
+    0 => object{
+        'comment' => array(
+            [id] => integer             // optional. Id онлайн-репортажа или создавать новый
+            [news_id] => integer        // Id новости
+            [modified] => integer       // Timestamp модификации, если указан [id]
+            [time] => integer           // Timestamp времени публикации
+            [text] => string            // Комментарий
+            [collection] => integer     // Id коллекции
+        )
+    }
 )
 ```
 
 **Возвращает:**  
 ```php 
 array(
-    [1]=> array(
-        'id'=>0,
-    )
+    [errcode] => integer      // код ошибки 0 - нет ошибки
+    [commentid] => integer    // Id комментария
 )
 ```
