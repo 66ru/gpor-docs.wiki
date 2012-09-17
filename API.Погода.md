@@ -12,8 +12,8 @@
 array(
     [current] => array(
         [temperature] => float            // Температура
-        [precipitation] => integer        // Код погоды
-        [precipitationText] => string     // Строка погоды
+        [precipitation] => integer        // Код погодных условий
+        [precipitationText] => string     // Текст погодных условий
     ),
     [nextWeather] => array(
         [night] => float                  // Температура завтра ночью
