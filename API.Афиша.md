@@ -15,10 +15,10 @@
 **Возвращает:**  
 ```php 
 array(
-    [1]=> array(
-        'id'=>0,
-        'name'=>string,
-        'synonym'=>string
+    [1] => array(
+        [id] => 0,
+        [name] => string,            // Название кинотеатра
+        [synonym] => string          // Сериализованный список синонимов
     )
 )
 ```
@@ -32,12 +32,12 @@ array(
 **Возвращает:**  
 ```php 
 array(
-    [1]=> array(
-        'id'=>integer,
-        'title'=>string,
-        'originalTitle'=>string,
-        'synonym'=>string,
-        'edited'=>string,
+    [1] => array(
+        [id] => integer
+        [title] => string            // Название фильма
+        [originalTitle] => string    // Оригинальное название (например на английском)
+        [synonym] => string          // Сериализованный список синонимов
+        [edited] => string           // Было ли ручное редактирование?
     )
 )
 ```
@@ -49,19 +49,21 @@ array(
 В качестве параметра передаётся массив с кинотеатрами:
 ```php
 array(
-    0=>array(
-        'name'=>string,
-    )
+    0 => array(
+        [name] => string             // Название кинотеатра
+    ),
+    ...
 )
 ```
 
 **Возвращает:**  
 ```php 
 array(
-    [id]=> array(
-        'id'=>integer,
-        'name'=>string,
-    )
+    [id] => array(
+        [id] => integer              // Id кинотеатра
+        [name] => string             // Название кинотеатра
+    ),
+    ...
 )
 ```
 
@@ -72,17 +74,17 @@ array(
 В качестве параметра передаётся массив с фильмами:
 ```php
 array(
-    0=>array(
-        'externalId'=>integer, //опциональный, для редактирования уже существующего фильма
-        'name'=>string,
-        'text'=>string,        //опциональный
-        'genre'=>string,       //опциональный
-        'year'=>integer,       //опциональный
-        'director'=>string,    //опциональный
-        'starring'=>string,    //опциональный
-        'country'=>string,     //опциональный
-        'duration'=>integer,   //опциональный
-        'logoUrl'=>integer,    //опциональный, абсолютный путь до картинки
+    0 => array(
+        [externalId] => integer      // Опциональный, для редактирования уже существующего фильма
+        [name] => string             // Название фильма
+        [text'=>string,        //опциональный
+        [genre'=>string,       //опциональный
+        [year'=>integer,       //опциональный
+        [director'=>string,    //опциональный
+        [starring'=>string,    //опциональный
+        [country'=>string,     //опциональный
+        [duration'=>integer,   //опциональный
+        [logoUrl'=>integer,    //опциональный, абсолютный путь до картинки
     )
 )
 ```
