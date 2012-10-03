@@ -1,10 +1,13 @@
-Описать
-
-* afisha - afisha.listPlaces 
-* afisha - afisha.listMovies
-* afisha - afisha.postPlace
-* afisha - afisha.postMovie
-* afisha - afisha.postSeances
+* afisha.listPlaces 
+* afisha.listMovies
+* afisha.postPlace
+* afisha.postMovie
+* afisha.postSeances
+* afisha.listEventPlaces
+* afisha.listEvents
+* afisha.postEventPlaces
+* afisha.postEvent
+* afisha.postEventSeances
 
 ## afisha.listPlaces
 Получить список кинотеатров.
@@ -123,5 +126,43 @@ array(
 ```php 
 array(
     true                       // true или код и текст ошибки
+)
+```
+
+## afisha.listEventPlaces
+Получить список мест
+
+**Параметры:**
+Отсутствуют 
+
+**Возвращает:**
+```php
+array(
+    0 => array(
+        [id] => integer              // Id места события
+        [title] => string            // Название места события
+        [synonym] => string          // Сериализованный список синонимов
+    ),
+    ...
+)
+```
+
+## afisha.listEvents
+Получить список событий
+
+**Параметры:**
+Отсутствуют 
+
+**Возвращает:**
+```php
+array(
+    0 => array(
+        [id] => integer              // Id события
+        [title] => string            // Название события
+        [seances] => string          // Сериализованный массив сеансов
+        [placeId] => integer         // Id места события
+        [synonym] => string          // Сериализованный список синонимов
+    ),
+    ...
 )
 ```
