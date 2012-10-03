@@ -77,27 +77,29 @@ array(
     0 => array(
         [externalId] => integer      // Опциональный, для редактирования уже существующего фильма
         [name] => string             // Название фильма
-        [text'=>string,        //опциональный
-        [genre'=>string,       //опциональный
-        [year'=>integer,       //опциональный
-        [director'=>string,    //опциональный
-        [starring'=>string,    //опциональный
-        [country'=>string,     //опциональный
-        [duration'=>integer,   //опциональный
-        [logoUrl'=>integer,    //опциональный, абсолютный путь до картинки
-    )
+        [text] => string             // Опциональный, описание фильма
+        [genre] => string            // Опциональный, жанр
+        [year] => integer            // Опциональный, год выпуска
+        [director] => string         // Опциональный, режисер
+        [starring] => string         // Опциональный, в ролях
+        [country] => string          // Опциональный, страна
+        [duration] => integer        // Опциональный, длительность
+        [logoUrl] => integer         // Опциональный, абсолютный путь до картинки
+    ),
+    ...
 )
 ```
 
 **Возвращает:**  
 ```php 
 array(
-    [id]=> array(
-        'id'=>integer,
-        'title'=>string,
-        'synonym'=>string,
-        'originalTitle'=>string,
-    )
+    [id] => array(
+        [id] => integer              // Id фильма
+        [title] => string            // Название фильма
+        [synonym] => string          // Сериализованный список синонимов
+        [originalTitle] => string    // Оригинальное название (например на английском)
+    ),
+    ...
 )
 ```
 
@@ -108,16 +110,18 @@ array(
 В качестве параметра передаётся массив с сеансами:
 ```php
 array(
-    0=>array(
-        'placeId'=>integer, //Id кинотеатра
-        'movieId'=>integer, //Id фильма
-        'seanceTime'=>integer, 
-        'purchaseLink'=>string, //ссылка на покупку билетов
+    0 => array(
+        [placeId] => integer         // Id кинотеатра
+        [movieId] => integer         // Id фильма
+        [seanceTime] => integer      // Сеанс 
+        [purchaseLink] => string     // Ссылка на покупку билетов
     )
 )
 ```
 
 **Возвращает:**  
 ```php 
-ничего
+array(
+    true                       // true или код и текст ошибки
+)
 ```
