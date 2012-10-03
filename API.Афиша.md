@@ -166,3 +166,78 @@ array(
     ...
 )
 ```
+
+## afisha.postEventPlaces
+Добавить места событий
+
+**Параметры:**
+```php
+array(
+    0 => array(
+        [externalId] => integer      // Опциональный, Id уже существующего места события
+        [title] => string            // Название места
+        [address] => string          // Адрес
+    ),
+    ...
+)
+```
+
+**Возвращает:**
+```php
+array(
+    [id] => array(
+        [id] => integer              // Id места события
+        [name] => string             // Название места события
+    ),
+    ...
+)
+```
+
+## afisha.postEvent
+Добавить событие
+
+**Параметры:**
+```php
+array(
+    0 => object {
+        [title] => string            // Название события
+        [description] => string      // Описание
+        [placeId] => integer         // Id места события
+        [siteBooking] => string      // URL заказа билетов
+        [image] => string            // URL изображения
+        [seances] => string          // Сериализованный массив сеансов
+    }
+)
+```
+
+**Возвращает:**
+```php
+array(
+    [id] => integer                  // Id события
+    [title] => string                // Название события
+    [seances] => string              // Сериализованный массив сеансов
+    [placeId] => integer             // Id места события
+    [synonym] => string              // Сериализованный список синонимов
+)
+```
+
+## afisha.postEventSeances
+Добавить сеансы событий
+
+**Параметры:**
+```php
+array(
+    0 => array(
+        [id] => integer              // Id события
+        [seanceTime] => integer      // Сеанс
+    ),
+    ...
+)
+```
+
+**Возвращает:**
+```php
+array(
+    true                       // true или код и текст ошибки
+)
+```
