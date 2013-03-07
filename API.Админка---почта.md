@@ -126,27 +126,51 @@ array(
 Отсутствуют
 
 **Возвращает:**
+Массив активных тем (см.BrandingTheme)
 ```php
+array(
+    0 => object
+    ...
+)
 ```
 
 
 ## admin.getMiscUrls
+Получить урлы на Misc файлы (логотипы, и другие файлы для персонализации проекта)
 
 **Параметры:**
 Отсутствуют
 
 **Возвращает:**
+Список урлов и ширину лого (logoWidth) (см.LocalConfigItem)
 ```php
+array(
+    0 => object {
+        [id] => string
+        [value] => string
+        [module] => string
+        [description] => string
+        [example] => string
+        [type] => integer
+    }
+    ...
+)
 ```
 
 
 ## admin.listCustomUrlTitles
+Получить список заголовков страниц
 
 **Параметры:**
 Отсутствуют
 
 **Возвращает:**
+Список заголовков страниц (см.CustomUrlTitle)
 ```php
+array(
+    0 => object
+    ...
+)
 ```
 
 
@@ -156,12 +180,20 @@ array(
 ```php
 array(
     0 => object {
+        [id] => integer            // Id записи
+        // Список параметров (см.CustomUrlTitle)
+        [...] =>
+        [...] =>
+        ...
     }
 )
 ```
 
 **Возвращает:**
 ```php
+array(
+    [errcode] => integer      // код ошибки 0 - нет ошибки
+)
 ```
 
 
@@ -289,25 +321,3 @@ array(
 **Возвращает:**
 ```php
 ```
-
-
-
-
-
-## admin.getMiscUrls
-Получить урлы на Misc файлы (логотипы, и другие файлы для персонализации проекта) 
-
-**Параметры:**  
-нет
-
-**Отдает:**
-```php
-
-  array (
-    'id' => 'watermark',
-    'value' => '/localStorage//b2/5e/0e/78/b25e0e78.png',
-    'module' => '',
-    'description' => 'Watermark для фотографий, размещаемых на сайте',
-    'example' => 'b25e0e78.png',
-    'type' => '6',
-  ),
