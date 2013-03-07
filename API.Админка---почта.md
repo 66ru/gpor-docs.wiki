@@ -1,7 +1,23 @@
-* banki.setCurrency 
-* banki.cleanCurrency 
-* banki.getBankUrls
-* banki.getBanksList
+* mail.enqueueMessage
+* admin.listMenu
+* admin.listMenuCheckedRules
+* admin.getModelLog
+* admin.getBrandingRules
+* admin.getBrandingThemes
+* admin.getActiveBrandingThemes
+* admin.getMiscUrls
+* admin.listCustomUrlTitles
+* admin.setCustomUrlTitle
+* admin.removeCustomUrlTitle
+* admin.getCustomFilesList
+* admin.setCustomFile
+* admin.removeCustomFilesByMask
+* admin.getParam
+* admin.getParams
+* admin.getRights
+* admin.getMainCityId
+* admin.getCitiesOfMainRegion
+* admin.getDistrictsOfMainCity
 
 
 ## admin.getModelLog
