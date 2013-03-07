@@ -1,3 +1,9 @@
+* banki.setCurrency 
+* banki.cleanCurrency 
+* banki.getBankUrls
+* banki.getBanksList
+
+
 ## admin.getModelLog
 Получить последние записи из лога действий
 
