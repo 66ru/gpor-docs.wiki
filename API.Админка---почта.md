@@ -202,80 +202,108 @@ array(
 **Параметры:**
 ```php
 array(
-    0 => string
+    0 => string               // Id записи
 )
 ```
 
 **Возвращает:**
 ```php
+array(
+    [errcode] => integer      // код ошибки 0 - нет ошибки
+)
 ```
 
 
 ## admin.getCustomFilesList
+Получить список статичных файлов
 
 **Параметры:**
 Отсутствуют
 
 **Возвращает:**
+Список файлов (см.CustomFile)
 ```php
+array(
+    0 => object
+    ...
+)
 ```
 
 
 ## admin.setCustomFile
+Сохранить статичный файл (предварительно загруженный на url)
 
 **Параметры:**
 ```php
 array(
     0 => object {
+        [name] => string            // Имя файла
+        [contentType] => string     // Тип файла
+        [dataFile] => string        // URL до файла
     }
 )
 ```
 
 **Возвращает:**
 ```php
+array(
+    [errcode] => integer      // код ошибки 0 - нет ошибки
+)
 ```
 
 
 ## admin.removeCustomFilesByMask
+Удалить статичные файлы по маске
 
 **Параметры:**
 ```php
 array(
-    0 => string
+    0 => string               // Маска имени
 )
 ```
 
 **Возвращает:**
 ```php
+array(
+   0 => boolean               // Результат удаления
+)
 ```
 
 
 ## admin.getParam
+Получить параметр (deprecated)
 
 **Параметры:**
 ```php
 array(
-    0 => string
+    0 => string               // Имя параметра
 )
 ```
 
 **Возвращает:**
 ```php
+[] => параметр
 ```
 
 
 ## admin.getParams
 
 **Параметры:**
+Список полей, которые нужно получить
 ```php
 array(
     0 => array(
+        ...
     )
 )
 ```
 
 **Возвращает:**
+Список параметров
 ```php
+array(
+    [ИмяПараметра] => ...        // Значение параметра
+)
 ```
 
 
@@ -284,40 +312,75 @@ array(
 **Параметры:**
 ```php
 array(
-    0 => string
+    0 => string                  // Название права доступа
 )
 ```
 
 **Возвращает:**
+Список пользователей с этим правом
 ```php
+array(
+    0 => array(
+        [username]
+        [serviceId]
+        [service]
+    ),
+    ...
+)
 ```
 
 
 ## admin.getMainCityId
+Получить Id главного города
 
 **Параметры:**
 Отсутствуют
 
 **Возвращает:**
 ```php
+array(
+    0 => integer              // Id главного города
+)
 ```
 
 
 ## admin.getCitiesOfMainRegion
+Получить города главной области
 
 **Параметры:**
 Отсутствуют
 
 **Возвращает:**
+Список городов
 ```php
+array(
+    0 => array(
+        [id]
+        [name]
+        [nameGenetive]
+        [nameLocative]
+        [nameTranslit]
+    ),
+    ...
+)
 ```
 
 
 ## admin.getDistrictsOfMainCity
+Получить районы главного города
 
 **Параметры:**
 Отсутствуют
 
 **Возвращает:**
+Список районов
 ```php
+array(
+    0 => array(
+        [id]
+        [name]
+        [url]
+    ),
+    ...
+)
 ```
