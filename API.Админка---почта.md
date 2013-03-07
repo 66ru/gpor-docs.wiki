@@ -3,7 +3,6 @@
 * admin.listMenuCheckedRules
 * admin.getModelLog
 * admin.getBrandingRules
-* admin.getBrandingThemes
 * admin.getActiveBrandingThemes
 * admin.getMiscUrls
 * admin.listCustomUrlTitles
@@ -106,22 +105,18 @@ array(
 
 
 ## admin.getBrandingRules
+Возвращает правила брендирования
 
 **Параметры:**
 Отсутствуют
 
 **Возвращает:**
+Массив с правилами брендирования (см.BrandingThemeMapping)
 ```php
-```
-
-
-## admin.getBrandingThemes
-
-**Параметры:**
-Отсутствуют
-
-**Возвращает:**
-```php
+array(
+    0 => object
+    ...
+)
 ```
 
 
