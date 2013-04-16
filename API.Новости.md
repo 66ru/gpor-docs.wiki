@@ -66,6 +66,11 @@ array(
 )
 ```
 
+**Список полей модели**
+
+* 'id','simpletitle','title','postTime','annotation', 'commentsCount', 'titlelink', 'fulltitlelink', 'link', 'imageurl', 'sectionId', 'containPhoto', 'containVideo', 'containAudio', 'infograph', 'havePoll','newMainImageURL'
+
+
 ## news.listNewsSections
 Получить отсортированный список рубрик, видимых на сайте
 
