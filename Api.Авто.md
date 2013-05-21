@@ -6,13 +6,11 @@
 **Параметры:**  
 ```php
 array(
-    0 => object{
-        [id] => integer        // Id банка
-        [usdBye] => float      // Курс покупки доллара
-        [usdSale] => float     // Курс продажи доллара
-        [eurBye] => float      // Курс покупки евро
-        [eurSale] => float     // Курс продажи евро
-    }
+    [0] => array(
+        [id] => integer        // Id компании
+        [name] => string       // Название компании
+    )
+    ...
 )
 ```
 
