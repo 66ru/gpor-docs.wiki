@@ -15,7 +15,9 @@ array(
         [name] => string           // Имя
         [description] => string    // Описание
         [job] => string            // Должность
-        [profileLink] => string    // Ссылка на профиль
+        [link] => string           // Ссылка на профиль
+        [askLink] => string        // Ссылка на "задать вопрос"
+        [image] => string          // Фото
     ),
     ...
 )
