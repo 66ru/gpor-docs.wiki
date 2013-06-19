@@ -1,7 +1,6 @@
 Описать
 
 * comments - comments.listComments 
-* comments - comments.postComment
 
 ## comment.postComment
 Добавить комментарий.
@@ -32,14 +31,12 @@
 
 * string createTime. timestamp создания комментария
 
+**Возвращает:**  
+boolean. true/false - результат создания комментария
 
-```php
-$params = new stdClass();
-$params->commentId = 148;
-$params->restrictedUserId = 37267;
-$params->mark = 1;
-$params->rateTime = '2010-01-01 01:00:00';
-```
+или (если передан параметр need_saved_id)
+
+ineger. commentId/false - id новго комментария
 
 
 ## comment.rateComment
@@ -48,13 +45,13 @@ $params->rateTime = '2010-01-01 01:00:00';
 **Параметры:**  
 В качестве параметра передаётся объект, тип stdClass, свойства:
 
-1. integer commentId.  ID комментария
+* integer commentId.  ID комментария
 
-2. integer restrictedUserId. ID пользователя, который поставил оценку
+* integer restrictedUserId. ID пользователя, который поставил оценку
 
-3. integer mark. Оценка (1, -1)
+* integer mark. Оценка (1, -1)
 
-4. string rateTime. Дата/Время оценки (2010-01-01 01:00:00).
+* string rateTime. Дата/Время оценки (2010-01-01 01:00:00).
 
 ```php
 $params = new stdClass();
