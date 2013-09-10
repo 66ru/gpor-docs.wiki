@@ -43,6 +43,102 @@ array(
 )
 ```
 
+### Пример использования.
+
+## Пример использования.
+
+```php
+
+$kkey = ''; // апи-ключ
+$hhost = ''; // апи-урл
+
+$options = array (
+    'photo' => null,
+    'section_id' => null, // id рубрики
+    'main' => null, // только главные
+    'important' => null, // только главные и первые
+    'limit' => 5, // кол-во получаемых новостей
+);
+
+foreach ($options as $key => $val)
+    $$key = $val;
+
+$client = new xmlrpc_client('/', $hhost, 80);
+$client->return_type = 'phpvals';
+
+$message = new xmlrpcmsg("news.listNews");
+$p0 = new xmlrpcval($kkey, 'string');
+$message->addparam($p0);
+
+$p1 = new xmlrpcval('News', 'string');
+$message->addparam($p1);
+
+$p2 = array();
+
+$week_ago = time()-60*60*24*7;
+
+// брать новости из рубрики с id $section_id
+if ($section_id)
+    $p2[]= array('type' => 'number',  'value' => $section_id,   'field' => 'sectionId');
+
+// брать новости со статусом "главная"
+if (isset($main))
+    $p2[]= array('type' => 'number',  'value' => $main,         'field' => 'main');
+
+// убрать из выборки новости со статусом "главная"
+if (isset($notmain))
+    $p2[]= array('type' => 'number',  'value' => $notmain,      'field' => 'notmain');
+
+// брать из выборки новости со статусами "главная", "первая"
+if (isset($important))
+    $p2[]= array('type' => 'number',  'value' => $important,    'field' => 'important');
+
+// брать новости со статусом "спецпроект"
+if (isset($special))
+    $p2[]= array('type' => 'number',  'value' => $special,      'field' => 'special');
+
+// убрать из выборки новости со статусом "спецпроект"
+if (isset($notspecial))
+    $p2[]= array('type' => 'number',  'value' => $notspecial,   'field' => 'notspecial');
+
+// брать новости за определенное время
+if (!empty($week_ago))
+    $p2[]= array('type' => 'integer', 'value' => $week_ago,     'field' => 'postTimeGTE');
+        
+// исключить отдельные новости по id из выборки
+if (isset($notid) && is_array($notid))
+    $p2[]= array('type' => 'array', 'value' => $notid, 'field' => 'notId');
+
+$p2 = php_xmlrpc_encode($p2);
+$message->addparam($p2);
+
+$p3 = array('id','simpletitle','title','postTime','annotation', 'commentsCount', 'titlelink', 'fulltitlelink', 'link', 'imageurl', 'sectionId', 'containPhoto', 'containVideo', 'containAudio', 'infograph', 'havePoll','newMainImageURL', 'online');
+$p3 = php_xmlrpc_encode($p3);
+$message->addparam($p3);
+
+class cls{};
+
+$p4 = new cls();
+$p4->limit = $limit;
+$p4 = php_xmlrpc_encode($p4);
+$message->addparam($p4);
+
+$resp = $client->send($message, 0, 'http11');
+
+$news = array();
+$error = false;
+if (!$resp->faultCode())
+{
+    $news = $resp->val;
+}
+else
+{
+    // обработка ошибки
+}
+
+```
+
+
 ## news.countNews
 Получить количество новостей
 
@@ -334,101 +430,4 @@ array(
     [errcode] => integer      // код ошибки 0 - нет ошибки
     [commentid] => integer    // Id комментария
 )
-```
-
-
-
-
-
-## Пример использования.
-
-```php
-
-$kkey = ''; // апи-ключ
-$hhost = ''; // апи-урл
-
-$options = array (
-    'photo' => null,
-    'section_id' => null, // id рубрики
-    'main' => null, // только главные
-    'important' => null, // только главные и первые
-    'limit' => 5, // кол-во получаемых новостей
-);
-
-foreach ($options as $key => $val)
-    $$key = $val;
-
-$client = new xmlrpc_client('/', $hhost, 80);
-$client->return_type = 'phpvals';
-
-$message = new xmlrpcmsg("news.listNews");
-$p0 = new xmlrpcval($kkey, 'string');
-$message->addparam($p0);
-
-$p1 = new xmlrpcval('News', 'string');
-$message->addparam($p1);
-
-$p2 = array();
-
-$week_ago = time()-60*60*24*7;
-
-// брать новости из рубрики с id $section_id
-if ($section_id)
-    $p2[]= array('type' => 'number',  'value' => $section_id,   'field' => 'sectionId');
-
-// брать новости со статусом "главная"
-if (isset($main))
-    $p2[]= array('type' => 'number',  'value' => $main,         'field' => 'main');
-
-// убрать из выборки новости со статусом "главная"
-if (isset($notmain))
-    $p2[]= array('type' => 'number',  'value' => $notmain,      'field' => 'notmain');
-
-// брать из выборки новости со статусами "главная", "первая"
-if (isset($important))
-    $p2[]= array('type' => 'number',  'value' => $important,    'field' => 'important');
-
-// брать новости со статусом "спецпроект"
-if (isset($special))
-    $p2[]= array('type' => 'number',  'value' => $special,      'field' => 'special');
-
-// убрать из выборки новости со статусом "спецпроект"
-if (isset($notspecial))
-    $p2[]= array('type' => 'number',  'value' => $notspecial,   'field' => 'notspecial');
-
-// брать новости за определенное время
-if (!empty($week_ago))
-    $p2[]= array('type' => 'integer', 'value' => $week_ago,     'field' => 'postTimeGTE');
-        
-// исключить отдельные новости по id из выборки
-if (isset($notid) && is_array($notid))
-    $p2[]= array('type' => 'array', 'value' => $notid, 'field' => 'notId');
-
-$p2 = php_xmlrpc_encode($p2);
-$message->addparam($p2);
-
-$p3 = array('id','simpletitle','title','postTime','annotation', 'commentsCount', 'titlelink', 'fulltitlelink', 'link', 'imageurl', 'sectionId', 'containPhoto', 'containVideo', 'containAudio', 'infograph', 'havePoll','newMainImageURL', 'online');
-$p3 = php_xmlrpc_encode($p3);
-$message->addparam($p3);
-
-class cls{};
-
-$p4 = new cls();
-$p4->limit = $limit;
-$p4 = php_xmlrpc_encode($p4);
-$message->addparam($p4);
-
-$resp = $client->send($message, 0, 'http11');
-
-$news = array();
-$error = false;
-if (!$resp->faultCode())
-{
-    $news = $resp->val;
-}
-else
-{
-    // обработка ошибки
-}
-
 ```
