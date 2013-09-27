@@ -386,6 +386,7 @@ array(
 
 **Возвращает:**
 Массив активных тем (см.BrandingTheme)
+_Контентные блоки могут быть чем-то одним - или image или flash или html. Только один массив будет не пустой_ 
 ```php
 array(
     0 => array(
@@ -394,6 +395,24 @@ array(
             [headerLogo] => string              // URL верхнего логотипа
             [footerLogo] => string              // URL нижнего логотипа
             [headerContentBlocks] => array(     // Набор контентных блоков
+                0 => array(
+                    [id] => integer             // Id контентного блока
+                    [position] => string        // left|center|right
+                    [image] => array(
+                        [url] => string         // URL до картинки
+                        [w] => integer          // Ширина картинки
+                        [h] => integer          // Высота картинки
+                    ),
+                    [html] => array(
+                        [text] => string        // HTML-текст
+                    ),
+                    [flash] => array(
+                        [url] => string         // URL flash файла (.swf)
+                        [w] => integer          // Ширина flash
+                        [h] => integer          // Высота flash
+                    ),
+                ),
+                ...
             )
         ),
         [style] => text              // CSS стиль для вставки inline (без обрамляющих тегов style)
