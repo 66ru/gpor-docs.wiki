@@ -402,14 +402,17 @@ array(
                         [url] => string         // URL до картинки
                         [w] => integer          // Ширина картинки
                         [h] => integer          // Высота картинки
+                        [html] => text          // HTML код для вставки в страницу
                     ),
                     [html] => array(
                         [text] => string        // HTML-текст
+                        [html] => text          // HTML код для вставки в страницу
                     ),
                     [flash] => array(
                         [url] => string         // URL flash файла (.swf)
                         [w] => integer          // Ширина flash
                         [h] => integer          // Высота flash
+                        [html] => text          // HTML код для вставки в страницу, требует swfobject
                     ),
                 ),
                 ...
