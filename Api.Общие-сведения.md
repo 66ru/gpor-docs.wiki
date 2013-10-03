@@ -15,7 +15,11 @@
 
 Все данные должны быть в кодировке UTF-8.
 
-Пример кода на php, [записывающего информацию в контент-блок](https://github.com/mediasite/gpor-docs/wiki/Api.Контент-блоки) с именем 'auto_content_top_block' (библиотеку xmlrpc для php можно взять [здесь](http://sourceforge.net/projects/phpxmlrpc/files/)):
+Для удобства можно воспользоваться [классом для работы с xml-rpc](https://gist.github.com/m8rge/6808468).
+
+Библиотеку xmlrpc для php можно взять [здесь](http://sourceforge.net/projects/phpxmlrpc/files/).
+
+Пример кода на php, [записывающего информацию в контент-блок](https://github.com/mediasite/gpor-docs/wiki/Api.Контент-блоки) с именем 'auto_content_top_block':
 
 ```php
 
