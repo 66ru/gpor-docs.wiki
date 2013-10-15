@@ -2,6 +2,8 @@
 * banki.cleanCurrency 
 * banki.getBankUrls
 * banki.getBanksList
+* banki.setBanksReplyCount
+* banki.updateBanksReply
 
 ## banki.setCurrency 
 Установить курсы валют
@@ -101,6 +103,30 @@ array(
     [bank_id] => array(
         [bank_id] => integer // ID банка
         [reply_count] => integer // Количество отзывов
+    ),
+    ...
+)
+```
+
+**Возвращает:**  
+```php
+array(
+    true                       // true или код и текст ошибки
+)
+```
+## banki.updateBanksReply
+Добавляет отзывы о банках
+
+**Параметры:**  
+```php
+array(
+    [bank_id] => array(
+        [bank_id] => integer // ID банка
+        [reply_list] => array( // Отзывы для добавления
+            [datetime] => string // Дата и время отзыва
+            [text] => string // Текст отзыва
+            [username] => string // Имя пользователя
+            [user_uid] => int // ID пользователя или null, если пользователь незарегистрирован
     ),
     ...
 )
