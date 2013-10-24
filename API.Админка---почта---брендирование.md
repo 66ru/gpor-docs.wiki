@@ -394,28 +394,31 @@ array(
             [id] => integer                     // Id темы
             [headerLogo] => string              // URL верхнего логотипа
             [footerLogo] => string              // URL нижнего логотипа
-            [headerContentBlocks] => array(     // Набор контентных блоков
-                0 => array(
-                    [id] => integer             // Id контентного блока
-                    [position] => string        // left|center|right
-                    [image] => array(
-                        [url] => string         // URL до картинки
-                        [w] => integer          // Ширина картинки
-                        [h] => integer          // Высота картинки
-                        [html] => text          // HTML код для вставки в страницу
+            [headerContentBlocks] => array(     // Массив коллекций контентных блоков
+                0 => array(                         // Набор контентных блоков в одной коллекции
+                    0 => array(
+                        [id] => integer             // Id контентного блока
+                        [position] => string        // left|center|right
+                        [image] => array(
+                            [url] => string         // URL до картинки
+                            [w] => integer          // Ширина картинки
+                            [h] => integer          // Высота картинки
+                            [html] => text          // HTML код для вставки в страницу
+                        ),
+                        [html] => array(
+                            [text] => string        // HTML-текст
+                            [html] => text          // HTML код для вставки в страницу
+                        ),
+                        [flash] => array(
+                            [url] => string         // URL flash файла (.swf)
+                            [w] => integer          // Ширина flash
+                            [h] => integer          // Высота flash
+                            [html] => text          // HTML код для вставки в страницу, требует swfobject
+                        ),
                     ),
-                    [html] => array(
-                        [text] => string        // HTML-текст
-                        [html] => text          // HTML код для вставки в страницу
-                    ),
-                    [flash] => array(
-                        [url] => string         // URL flash файла (.swf)
-                        [w] => integer          // Ширина flash
-                        [h] => integer          // Высота flash
-                        [html] => text          // HTML код для вставки в страницу, требует swfobject
-                    ),
+                    ...Следующий блок в коллекции...
                 ),
-                ...
+                ...Следующая коллекция...
             )
         ),
         [style] => text              // CSS стиль для вставки inline (без обрамляющих тегов style)
