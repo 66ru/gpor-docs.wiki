@@ -12,7 +12,7 @@
 
 **Параметры**  
 2. Массив с данными для нового произвольного файла. 
-```php utf-8 
+```php
 $p2 = array();
 $p2['name'] = '/newfile.txt'; // имя файла. Если файла не существует - он создается, иначе - изменяется.
 $p2['contentType'] = 'text/plain'; // Тип содержимого
@@ -20,7 +20,7 @@ $p2['dataFile'] = 'http://localhost:8080/yandex_vacancies.xml'; // ссылка 
 ```
 
 **Возвращает** 
-```php utf-8 
+```php
 array {
   'errcode' => int, код ошибки или 0
   'errstr' => string, optional, текст ошибки
