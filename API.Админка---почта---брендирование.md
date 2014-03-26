@@ -15,6 +15,7 @@
 * admin.getMainCityId
 * admin.getCitiesOfMainRegion
 * admin.getDistrictsOfMainCity
+* admin.getSmiles
 
 ###### Брендирование
 * admin.getBrandingRules
@@ -424,6 +425,28 @@ array(
             )
         ),
         [style] => text              // CSS стиль для вставки inline (без обрамляющих тегов style)
+    ),
+    ...
+)
+```
+
+
+## admin.getSmiles
+Возвращает список смайлов
+**Параметры:**
+Отсутствуют
+
+**Возвращает:**
+Массив смайлов
+```php
+array(
+    0 => array(
+        [id] => integer              // id смайла
+        [name] => string              // имя смайла
+        [code] => string              // bbcode смайла
+        [imageUid] => string         // Uid изображения
+        [imageUrl] => string         // Абсолютный путь до изображения
+        [orderNum] => integer        // порядок
     ),
     ...
 )
