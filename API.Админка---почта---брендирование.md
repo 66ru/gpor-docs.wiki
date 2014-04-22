@@ -1,4 +1,3 @@
-* mail.enqueueMessage
 * admin.listMenu
 * admin.listMenuCheckedRules
 * admin.getModelLog
@@ -21,28 +20,6 @@
 * admin.getBrandingRules
 * admin.getActiveBrandingThemes
 
-
-
-## mail.enqueueMessage
-Послать сообщение в очередь
-
-**Параметры:**
-```php
-array(
-    0 => string      // toEmail
-    1 => string      // templateId
-    2 => object {    // Поря для отправки
-        ...
-    }
-)
-```
-
-**Возвращает:**
-```php
-array(
-    [isSuccessfulQueued] => true
-)
-```
 
 
 ## admin.listMenu
