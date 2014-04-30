@@ -117,7 +117,10 @@ array(
         [placeId] => integer         // Id кинотеатра
         [movieId] => integer         // Id фильма
         [seanceTime] => integer      // Сеанс 
-        [purchaseLink] => string     // Ссылка на покупку билетов
+        [purchaseLink] => string     // Ссылка на покупку билетов (необязательно)
+        [purchaseLinkMobile] => string     // Ссылка на покупку билетов в мобильной версии (необязательно)
+        [minPrice] => integer     // Минимальная стоимость билета (необязательно)
+        [maxPrice] => integer     // Максимальная стоимость билета (необязательно)
     )
 )
 ```
