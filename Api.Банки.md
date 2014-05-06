@@ -2,7 +2,6 @@
 * banki.cleanCurrency 
 * banki.getBankUrls
 * banki.getBanksList
-* banki.setBanksReplyCount
 * banki.updateBanksReply
 
 ## banki.setCurrency 
@@ -94,26 +93,6 @@ array(
 )
 ```
 
-## banki.setBanksReplyCount
-Установливает количество отзывов о банках
-
-**Параметры:**  
-```php
-array(
-    [bank_id] => array(
-        [bank_id] => integer // ID банка
-        [reply_count] => integer // Количество отзывов
-    ),
-    ...
-)
-```
-
-**Возвращает:**  
-```php
-array(
-    true                       // true или код и текст ошибки
-)
-```
 ## banki.updateBanksReply
 Добавляет отзывы о банках
 
