@@ -107,6 +107,11 @@ if (!empty($week_ago))
 if (isset($notid) && is_array($notid))
     $p2[]= array('type' => 'array', 'value' => $notid, 'field' => 'notId');
 
+// выбирать новости по указанным id
+$inId = array(1, 55, 363);
+if (isset($notid) && is_array($notid))
+    $p2[]= array('type' => 'array', 'value' => $inId, 'field' => 'inId');
+
 $p2 = php_xmlrpc_encode($p2);
 $message->addparam($p2);
 
