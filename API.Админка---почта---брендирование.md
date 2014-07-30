@@ -4,6 +4,7 @@
 * admin.getMiscUrls
 * admin.listCustomUrlTitles
 * admin.setCustomUrlTitle
+* admin.setOldUrlMapping
 * admin.removeCustomUrlTitle
 * admin.getCustomFilesList
 * admin.setCustomFile
@@ -135,6 +136,28 @@ array(
         [...] =>
         [...] =>
         ...
+    }
+)
+```
+
+**Возвращает:**
+```php
+array(
+    [errcode] => integer      // код ошибки 0 - нет ошибки
+)
+```
+
+
+## admin.setOldUrlMapping
+
+**Параметры:**
+```php
+array(
+    0 => object {
+        [id] => integer            // Id записи, для обновления
+        [oldUrl] => string            // Старый URL
+        [newUrl] => string            // Новый URL
+        [ttl] => integer            // Время жизни, дней
     }
 )
 ```
