@@ -112,6 +112,10 @@ $inId = array(1, 55, 363);
 if (isset($notid) && is_array($notid))
     $p2[]= array('type' => 'array', 'value' => $inId, 'field' => 'inId');
 
+// выбирать новости по тегам
+if (isset($tags) && is_array($tags))
+    $p2[]= array('type' => 'array', 'value' => $tags, 'field' => 'tags');
+
 $p2 = php_xmlrpc_encode($p2);
 $message->addparam($p2);
 
