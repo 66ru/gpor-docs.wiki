@@ -113,6 +113,7 @@ if (isset($notid) && is_array($notid))
     $p2[]= array('type' => 'array', 'value' => $inId, 'field' => 'inId');
 
 // выбирать новости по тегам
+$tags = array('tag1', 'tag2');
 if (isset($tags) && is_array($tags))
     $p2[]= array('type' => 'array', 'value' => $tags, 'field' => 'tags');
 
