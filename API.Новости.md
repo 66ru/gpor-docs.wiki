@@ -120,7 +120,7 @@ if (isset($tags) && is_array($tags))
 $p2 = php_xmlrpc_encode($p2);
 $message->addparam($p2);
 
-$p3 = array('id','simpletitle','title','postTime','annotation', 'commentsCount', 'titlelink', 'fulltitlelink', 'link', 'imageurl', 'sectionId', 'containPhoto', 'containVideo', 'containAudio', 'infograph', 'havePoll','newMainImageURL', 'online');
+$p3 = array('id','simpletitle','title','postTime','annotation', 'commentsCount', 'titlelink', 'fulltitlelink', 'link', 'imageurl', 'sectionId', 'containPhoto', 'containVideo', 'containAudio', 'infograph', 'havePoll','newMainImageURL', 'online','tagsList');
 $p3 = php_xmlrpc_encode($p3);
 $message->addparam($p3);
 
