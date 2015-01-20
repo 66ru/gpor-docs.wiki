@@ -117,10 +117,12 @@ array(
         [placeId] => integer         // Id кинотеатра
         [movieId] => integer         // Id фильма
         [seanceTime] => integer      // Сеанс 
-        [purchaseLink] => string     // Ссылка на покупку билетов (необязательно)
-        [purchaseLinkMobile] => string     // Ссылка на покупку билетов в мобильной версии (необязательно)
-        [minPrice] => integer     // Минимальная стоимость билета (необязательно)
-        [maxPrice] => integer     // Максимальная стоимость билета (необязательно)
+        [purchaseLink] => string     // Optional. Ссылка на покупку билетов
+        [purchaseLinkMobile] => string     // Optional. Ссылка на покупку билетов в мобильной версии
+        [minPrice] => integer        // Optional. Минимальная стоимость билета
+        [maxPrice] => integer        // Optional. Максимальная стоимость билета
+        [is3d] => integer            // Optional. 0/1 - флаг 3d
+        [isImax] => integer          // Optional. 0/1 - флаг IMax
     )
 )
 ```
