@@ -209,7 +209,7 @@ array(
     [placeId] => integer         // Id места события
     [siteBooking] => string      // URL заказа билетов
     [image] => string            // URL изображения
-    [seances] => string          // Сериализованный массив сеансов
+    [seances] => string          // Сериализованный массив сеансов в timestamp
 )
 ```
 
@@ -232,7 +232,7 @@ array(
 array(
     0 => array(
         [id] => integer              // Id события
-        [seanceTime] => integer      // Сеанс
+        [seanceTime] => integer      // Сеанс в timestamp
     ),
     ...
 )
