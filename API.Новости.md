@@ -228,31 +228,57 @@ array(
 array(
     0 => object {
         [news] => array(
-            [id] => integer                     // optional, id новости
+            [id] => integer                     // optional, id новости с которой синхронизируемся
             [createTime] => integer             // Время создания
+            [editTime] => integer               // Время последнего редактирования
             [postTime] => integer               // Время публикации
             [title] => string                   // Заголовок
             [annotation] => string              // Аннотация
             [content] => string                 // Текст
-            [photoreportageTitle] => string     // Заголовок фоторепортажа
-            [photographerName] => string        // Имя фотографа
-            [photographerLink] => string        // Ссылка на фотографа
             [forceCreateTime] => boolean        // optional, true - не изменять время публикации с прошедшего на текущее
-            [forceStatus] => integer            // optional, статус (0-скрыта, 1-главная, 2-простая, 3-специальная, 4-первая)
             [sectionId] => integer              // optional, id рубрики
             [interview] => boolean              // optional, есть интервью?
             [infograph] => boolean              // есть инфографика?
             [toNewsAggregators] => boolean      // отдавать в агрегаторы новостей?
-            [comment] => string                 // Комметарии редакции
+            [comment] => string                 // Комментарии редакции
             [containPhoto] => boolean           // В новости есть фотографии?
             [containVideo] => boolean           // В новости есть видео?
             [containAudio] => boolean           // В новости есть аудио?
-            [online] => integer                 // optional, состояния онлайн трансляции (0-нет, 1-идет, 2-закончена)
-            [collection] => integer             // id коллекции
-            [image] => string                   // имя картинки
+            [online] => integer                 // optional, состояния онлайн трансляции (0-нет, 1-идет, 2-закончена(обрабатывается как 1-идет))
+            [lentaType] => integer              // optional, тип отображения в ленте новостей (0-без изображения, 1-маленькое квадратное, 2-маленькое круглое, 3-на 1 колонку, 4-на 2 колонки, 5-на 3 колонки)
+            [lentaImage] => string              // optional, url изображения в ленте
+            [layoutType] => integer             // optional, тип отображения новости (10-с нормальной главной картинкой, 20-с широкой главной картинкой) 
+            [specImage] => string               // optional, url картинки спецрепортажа
+            [image] => string                   // url главного изображения
+            [imageAuthor] => string             // Фотограф
+            [imageUri] => string|''             // Unistorage resource Id оригинала изображения
             [wideImage] => string               // имя широкой картинки
             [tags] => array(                    // optional, список тегов
                 0 => string
+                ...
+            )
+            [collection] => array(
+                0 => array(
+                    [id] => integer
+                    [resourceUri] => string         // optional
+                    [sourceFilename] => string
+                    [newsgallery] => integer
+                    [watermark] => boolean
+                    [title] => string
+                    [orderNum] => integer
+                    [type] => integer
+                    [src] => string
+                    [createTime] => integer
+                    [repeated] => 0
+                ),
+                ...
+            )
+            [photoreportages] => array(
+                0 => array(
+                    [title] => string               // Название фоторепортажа
+                    [author] => string              // Автор фоторепортажа
+                    [link] => string                // Ссылка на автора
+                ),
                 ...
             )
         )
