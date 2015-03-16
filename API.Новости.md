@@ -278,6 +278,10 @@ array(
                     [title] => string               // Название фоторепортажа
                     [author] => string              // Автор фоторепортажа
                     [link] => string                // Ссылка на автора
+                    [items] => array(               // Изображения в репортаже
+                        [imageUri] => string            // Unistorage URI
+                        [itemTitle] => string           // Подпись
+                    )
                 ),
                 ...
             )
