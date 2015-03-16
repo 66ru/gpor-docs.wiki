@@ -227,7 +227,7 @@ array(
 ```php
 array(
     0 => object {
-        [version] => integer                    // optional, 1 - старые новости, 2 - новые новости
+        [version] => integer                    // 1 - старые новости, 2 - новые новости
         [news] => array(
             [id] => integer                     // optional, id новости с которой синхронизируемся
             [createTime] => integer             // Время создания
