@@ -280,8 +280,9 @@ array(
                     [author] => string              // Автор фоторепортажа
                     [link] => string                // Ссылка на автора
                     [items] => array(               // Изображения в репортаже
-                        [imageUri] => string            // Unistorage URI
-                        [itemTitle] => string           // Подпись
+                        [sourceFilename] => string      // Исходный путь, только по нему можно
+                                                        // определить принадлежность к новой коллекции
+                        [title] => string               // Подпись
                     )
                 ),
                 ...
