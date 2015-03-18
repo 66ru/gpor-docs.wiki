@@ -276,6 +276,7 @@ array(
             )
             [photoreportages] => array(             // v2, фоторепортажи
                 0 => array(
+                    [id] => integer                 // Id фоторепортажа для поиска в тексте новости
                     [title] => string               // Название фоторепортажа
                     [author] => string              // Автор фоторепортажа
                     [link] => string                // Ссылка на автора
