@@ -209,7 +209,8 @@ array(
     [placeId] => integer         // Id места события
     [siteBooking] => string      // URL заказа билетов
     [image] => string            // URL изображения
-    [seances] => string          // Сериализованный массив сеансов в timestamp
+    [seances] => array          // Массив сеансов в timestamp
+    [tags] => array             // Массив тегов
 )
 ```
 
