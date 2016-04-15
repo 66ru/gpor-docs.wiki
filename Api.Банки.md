@@ -3,6 +3,7 @@
 * banki.getBankUrls
 * banki.getBanksList
 * banki.updateBanksReply
+* banki.actualBanksReply
 
 ## banki.setCurrency 
 Установить курсы валют
@@ -108,6 +109,23 @@ array(
             [user_uid] => int // ID пользователя или null, если пользователь незарегистрирован
     ),
     ...
+)
+```
+
+**Возвращает:**  
+```php
+array(
+    true                       // true или код и текст ошибки
+)
+```
+
+## banki.actualBanksReply
+Уведомляет о списке актуальных отзывов, остальные будут удалены
+
+**Параметры:**  
+```php
+array(
+    array(1, 5, 17...)
 )
 ```
 
