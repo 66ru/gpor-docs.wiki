@@ -103,6 +103,7 @@ array(
     [bank_id] => array(
         [bank_id] => integer // ID банка
         [reply_list] => array( // Отзывы для добавления
+            [reply_uid] => int // UID отзыва (используется для удаления неактуальных)
             [datetime] => string // Дата и время отзыва
             [text] => string // Текст отзыва
             [username] => string // Имя пользователя
